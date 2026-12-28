@@ -1,0 +1,41 @@
+<?php
+include('..\connect.php');
+$prod_id=$_POST['prod_id'];
+$prod_name=$_POST['prod_name'];
+$qty=$_POST['qty'];
+$bprice=$_POST['bprice'];
+$sprice=$_POST['sprice'];
+$cate_id=$_POST['cate_id'];
+$remark=$_POST['remark'];
+$select=mysqli_query($conn,"select prod_name from products where prod_id='$prod_id'");
+$check=mysqli_fetch_array($select);
+if($check <> 0){
+    echo"<script>
+    swal.fire({
+    title:'ຊື່ສິນຄ້າມີແລ້ວ',
+    });
+    </script>";
+}else{
+    $sql="insert into products(prod_id,cate_id,prod_name,qty,bprice,sprice,remark)values
+    ('$prod_id','$cate_id','$prod_name','$qty','$bprice','$sprice','$remark')";
+    $insert=mysqli_query($conn,$sql);
+    if($insert){
+        echo"<script>
+        swal.fire({
+        title:'ປ້ອນຂໍ້ມູນສຳເລັດແລ້ວ',
+        icon:'success',
+        confirmButtonText:'OK',
+        });
+        </script>";
+    }else{
+         echo"<script>
+        swal.fire({
+        title:'ປ້ອນຂໍ້ມູນບໍ່ສຳເລັດ!!',
+        icon:'error',
+        confirmButtonText:'OK',
+        });
+        </script>";
+        mysqli_error($conn);
+    }
+}
+?>

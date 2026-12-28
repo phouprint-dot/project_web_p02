@@ -1,0 +1,24 @@
+<?php
+include('..\connect.php');
+$prod_id=$_GET['prod_id'];
+$delete=mysqli_query($conn,"delete from products where prod_id='$prod_id'");
+if($delete){
+      echo"<script>
+    swal.fire({
+    title:'ລົບສຳເລັດແລ້ວ!',
+    icon:'success',
+    text:'OK',
+    timer:1500,
+    });
+    </script>";
+}else{
+      echo"<script>
+    swal.fire({
+    title:'NOOOOOOOO',
+    icon:'error',
+    showConfirmButton:fale,
+    timer:1500,
+    })
+    </script>";
+}
+?>

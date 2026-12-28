@@ -1,0 +1,34 @@
+<?php
+include('..\connect.php');
+$prod_id=$_POST['prod_id'];
+$prod_name=$_POST['prod_name'];
+$qty=$_POST['qty'];
+$bprice=$_POST['bprice'];
+$sprice=$_POST['sprice'];
+$cate_id=$_POST['cate_id'];
+$remark=$_POST['remark'];
+$sql=mysqli_query($conn,"UPDATE products SET prod_id='$prod_id',prod_name='$prod_name',qty='$qty',bprice='$bprice',sprice='$sprice',cate_id='$cate_id',remark='$remark' WHERE cate_id='$cate_id'");
+if($sql){
+    echo"<script>
+    swal.fire({
+    position:'top',
+    icon:'success',
+    title:'ແກ້ໄຂຂໍ້ມູນສຳເລັດ',
+    text:'ກົດ OK ເພື່ອກັບໄປໜ້າສະແດງຂໍ້ມຸນ',
+    confirmButtonText:'OK',
+    showconfirmButon:false,
+    confirmButtonColor:'#070c4e',           
+    });window.setTimeout(function(){
+    location='select_prod.php';},1500);
+    </script>";
+}else{
+     echo"<script>
+    swal.fire({
+    title:'NOOOOOOOO',
+    icon:'error',
+    showConfirmButton:fale,
+    timer:1500,
+    })
+    </script>";
+}
+?>

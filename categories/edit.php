@@ -1,0 +1,22 @@
+<?php
+include('..\connect.php');
+$id=$_POST["id"];
+$name=$_POST["name"];
+$remark=$_POST["remark"];
+$sql="UPDATE categories SET cate_name='$name',remark='$remark' WHERE cate_id='$id'";
+$edit=mysqli_query($conn,$sql);
+if($edit){
+    echo"<script>
+    swal.fire({
+    position:'center',
+    title:'ແກ້ໄຂຂໍ້ມູນສຳເລັດ',
+    icon:'success',
+    showconfirmButtonText:OK,
+    timer:1500,
+    })
+    window.setTimeout(function(){
+    location='select.php';},1500);
+    </script>";
+}
+mysqli_close($conn);
+?>
