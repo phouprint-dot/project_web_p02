@@ -43,16 +43,19 @@
 </head>
 <body>
     <div class="container-fluid mt-4">
-        <div class="row">
+        <div class="row ">
             <div class="col-md-4"></div>
             <div class="col-md-5">
-                <div class="card">
+                
+                <div class="card ">
+                    
                     <div class="card-header bg-dark text-light text-center">
                         <h3><span class="text-primary">ຟອມ</span>ບັນທຶກ<span class="text-warning">ນຳເຂົ້າ</span>ສິນຄ້າ</h3>
                     </div>
                     <div class="card-body">
                         <form action="insert_receives.php" method="post">
-                            <div class="row">
+                            <div class="row justify-content-center">
+                                <div class="col-md-5">
                                     <div class="form-group">
                                         <label for="prod_id"><b>ລະຫັດສິນຄ້າ:</b></label>
                                         <input type="text" id="prod_id" name="prod_id" placeholder="ປ້ອນລະຫັດສິນຄ້າເຊັ່ນ: A201" class="form-control">
@@ -65,6 +68,8 @@
                                         <label for="r_qty"><b>ຈຳນວນ:</b></label>
                                         <input type="text" id="r_qty" placeholder="ປ້ອນຈຳນວນ" class="form-control">
                                     </div>
+                                      </div>
+                                        <div class="col-md-5">
                                      <div class="form-group">
                                         <label for="r_bprice"><b>ລາຄາຊື້:</b></label>
                                         <input type="text" id="r_bprice" placeholder="ປ້ອນລາຄາຊື່" class="form-control">
@@ -77,12 +82,14 @@
                                         <label for=""><b>ໝາຍເຫດ:</b></label>
                                         <textarea type="text" id="remark" placeholder="ໃສ້ໝາຍເຫດ ເຊັ່ນ: ສິນຄ້າເປັນແກັດ,ເປັນຂວດ" class="form-control"></textarea>
                                     </div>
+                                      </div>
                                   <div class="text-center mt-3 form-group">
                                     <button type="button" id="send" class="btn btn-primary"><i class="fas fa-save text-light"></i>ບັນທຶກ</button>
                                     <button type="reset" id="reset" class="btn btn-danger"><i class="fas fa-redo text-light"></i>ລ້າງຂໍ້ມູນ</button>
                                   </div>
                                 </div>
                             </div>
+                          
                         </form>
                     </div>
                     <div class="card-footer">
