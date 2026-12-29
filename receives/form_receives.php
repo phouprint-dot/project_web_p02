@@ -38,6 +38,54 @@
                 var r_toltals=parseInt(r_bprice * r_qty) || 0;
                 $("#r_amount").val(r_toltals);
             })
+            $("#send").click(function(){
+                var prod_id=$("#prod_id").val();
+                var r_qty=$("#r_qty").val();
+                var r_bprice=$("#r_bprice").val();
+                var r_amount=$("#r_amount").val();
+                var remark=$("#remark").val();
+                if(prod_id==""){
+                    swal.fire({
+                        title:'ກະລຸນາປ້ອນລະຫັດບາໂຄດກ່ອນ !',
+                        icon:'warning',
+                        showconfirmButton:false,
+                        timer:15000,
+                    })
+                }else if(r_qty==""){
+                    swal.fire({
+                        title:'ກະລຸນາປ້ອນຈຳນວນ !',
+                        icon:'warning',
+                        showconfirmButton:false,
+                        timer:15000,
+                    })
+                }else if(r_bprice==""){
+                    swal.fire({
+                        title:'ກະລຸນາປ້ອນລາຄາຊື້ !',
+                        icon:'warning',
+                        showconfirmButton:false,
+                        timer:15000,
+                    })
+                }else if(remark==""){
+                    swal.fire({
+                        title:'ກະລຸນາປ້ອນໝາຍເຫດ !',
+                        icon:'warning',
+                        showconfirmButton:false,
+                        timer:15000,
+                    })
+                }else{
+            
+                    $.post("insert_receives.php",{
+                        prod_id:prod_id,
+                        r_qty:r_qty,
+                        r_bprice:r_bprice,
+                        r_amount:r_amount,
+                        remark:remark
+                    },
+                function(output){
+                    $(".show").html(output)
+                })
+                }
+            })
         })
     </script>
 </head>
